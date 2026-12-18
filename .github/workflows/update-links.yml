@@ -1,0 +1,76 @@
+name: Update Links JSON
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check and update links.json
+        run: |
+          python - <<'EOF'
+          import json, urllib.request, urllib.error, datetime
+
+          path = "links.json"
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          def reachable(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=8) as resp:
+                      return 200 <= resp.status < 400
+              except urllib.error.HTTPError as e:
+                  return e.code in (301, 302, 307, 308, 403)
+              except Exception:
+                  return False
+
+          changed = False
+          for site in data.get("sites", []):
+              url = site.get("url", "")
+              if reachable(url):
+                  continue
+              prefix = site.get("prefix")
+              numara = site.get("numara")
+              suffix = site.get("suffix")
+              if prefix and isinstance(numara, int) and suffix:
+                  for candidate in range(numara + 1, numara + 11):
+                      cand_url = f"{prefix}{candidate}{suffix}"
+                      if reachable(cand_url):
+                          site["numara"] = candidate
+                          site["url"] = cand_url
+                          changed = True
+                          break
+
+          if changed:
+              data["updatedAt"] = datetime.date.today().isoformat()
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+          EOF
+
+      - name: Commit changes if updated
+        run: |
+          if git diff --quiet; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.json
+          git commit -m "chore: update links.json"
+          git push
