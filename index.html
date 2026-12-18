@@ -354,7 +354,7 @@
     // 19 Site Listesi:
     // logo alanına resim URL'si eklerseniz otomatik logo gösterilir.
     // Boş bırakılırsa sitenin rengine özel modern harf rozeti görünür.
-    const SITE_LISTESI = [
+   let SITE_LISTESI = [
       { ad: "Elitcasino", url: "https://www.elitcasino811.com", logo: "", renk: "#f59e0b" },
       { ad: "Imajbet", url: "https://imajbet1669.com", logo: "", renk: "#ec4899" },
       { ad: "Egebet", url: "https://www.egebet570.com", logo: "", renk: "#06b6d4" },
@@ -375,6 +375,19 @@
       { ad: "Megabahis", url: "https://megabahis971.com", logo: "", renk: "#fb923c" },
       { ad: "Grandpashabet", url: "https://grandpashabet9101.com", logo: "", renk: "#fbbf24" }
     ];
+
+    async function siteleriYukle() {
+      try {
+        const res = await fetch(`/links.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("links.json okunamadı");
+        const data = await res.json();
+        if (Array.isArray(data.sites) && data.sites.length > 0) {
+          SITE_LISTESI = data.sites;
+        }
+      } catch (err) {
+        console.warn("Yedek site listesi kullanılıyor:", err);
+      }
+    }
 
     // URL'den sade alan adını çıkar (ör: www.egebet569.com -> egebet569.com)
     function domainKisa(url) {
@@ -539,13 +552,14 @@
       });
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("header-telegram-btn").href = REKLAM_ILETISIM_LINKI;
-      document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
-      document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
+   document.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("header-telegram-btn").href = REKLAM_ILETISIM_LINKI;
+  document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
+  document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
 
-      sponsorlariOlustur();
-      siteleriOlustur();
+  sponsorlariOlustur();
+  await siteleriYukle();
+  siteleriOlustur();
 
       const aramaInput = document.getElementById("arama-input");
       const sifirlaBtn = document.getElementById("arama-sifirla");
