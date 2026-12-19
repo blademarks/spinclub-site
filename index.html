@@ -301,10 +301,10 @@
     // Sponsor Banner Alanları:
     // Sponsor aldığınızda: aktif: true yapın, resim (banner görsel URL) ve url alanlarını doldurun.
     const SPONSORLAR = [
-     {
+  {
     aktif: true,
     baslik: "Esbet",
-    altBaslik: "Sponsorlu güncel giriş ve özel fırsatlar.",
+    altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
     resim: "/esbet-logo.png",
     url: "https://partner.clickesaff.com/imp/esbet/4561",
     renk: "#f97316"
@@ -424,26 +424,28 @@
 
           if (slot.resim) {
             el.innerHTML = `
-              <div class="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                <img
-                  src="${slot.resim}"
-                  alt="${slot.baslik}"
-                  class="h-16 w-full rounded-md object-cover sm:h-14 sm:w-44 shrink-0"
-                  onerror="this.style.display='none'"
-                />
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
-                  </div>
-                  <h3 class="truncate font-display text-base font-bold text-white">${slot.baslik}</h3>
-                  <p class="truncate text-xs text-slate-400">${slot.altBaslik || ""}</p>
-                </div>
-              </div>
-              <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
-                Giriş Yap →
-              </span>
-            `;
-          } else {
+      <div class="flex flex-1 items-center gap-4 min-w-0">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#0d1517] border border-white/10 p-1.5 flex items-center justify-center overflow-hidden">
+          <img
+            src="${slot.resim}"
+            alt="${slot.baslik}"
+            class="w-full h-full object-contain rounded-lg"
+            onerror="this.closest('div').style.display='none'"
+          />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
+          </div>
+          <h3 class="truncate font-display text-base sm:text-lg font-bold text-white leading-tight">${slot.baslik}</h3>
+          <p class="text-xs text-slate-300 leading-snug mt-0.5 break-words">${slot.altBaslik || ""}</p>
+        </div>
+        <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
+          Giriş Yap →
+        </span>
+      </div>
+    `;
+  } else {
             el.innerHTML = `
               <div class="min-w-0">
                 <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
