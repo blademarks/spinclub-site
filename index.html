@@ -221,7 +221,7 @@
             <input
               id="arama-input"
               type="text"
-              placeholder="Site ara... (ör: Elit, Mars, Ege, Piabet)"
+              placeholder="Sponsor ara... (ör: Esbet, AlmanBahis)"
               autocomplete="off"
               class="search-underline w-full bg-transparent py-2.5 pl-7 pr-8 text-sm text-white placeholder-slate-500 outline-none sm:text-base"
             />
@@ -235,27 +235,27 @@
             </button>
           </div>
           <span id="toplam-sayi" class="shrink-0 text-xs font-medium text-slate-400 sm:pb-2.5">
-            Aramak için site adı yazın
+            Aramak için sponsor adı yazın
           </span>
         </div>
       </section>
 
-      <!-- 4. Site Listesi (Açık Editorial Satırlar — Kutucuksuz) -->
+      <!-- 4. Sponsor Arama Sonuçları (Açık Editorial Satırlar — Kutucuksuz) -->
       <section aria-labelledby="liste-baslik">
-        <h2 id="liste-baslik" class="sr-only">Tüm Giriş Adresleri</h2>
+        <h2 id="liste-baslik" class="sr-only">Sponsor Arama Sonuçları</h2>
 
         <div id="site-list" class="w-full">
           <!-- JavaScript ile doldurulur -->
         </div>
 
         <div id="bos-sonuc" class="hidden border-b border-white/10 py-12 text-center">
-          <p class="text-sm text-slate-400">Aradığınız isimle eşleşen bir site bulunamadı.</p>
+          <p class="text-sm text-slate-400">Aradığınız isimle eşleşen bir sponsor bulunamadı.</p>
           <button
             id="bos-temizle-btn"
             type="button"
             class="mt-3 text-xs font-semibold text-sky-400 underline underline-offset-4 transition-colors hover:text-sky-300"
           >
-            Tüm siteleri göster
+            Aramayı temizle
           </button>
         </div>
       </section>
@@ -301,22 +301,22 @@
     // Sponsor Banner Alanları:
     // Sponsor aldığınızda: aktif: true yapın, resim (banner görsel URL) ve url alanlarını doldurun.
     const SPONSORLAR = [
-  {
-    aktif: true,
-    baslik: "Esbet",
-    altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-    resim: "/esbet-logo.png",
-    url: "https://partner.clickesaff.com/imp/esbet/4561",
-    renk: "#f97316"
-    },
-    {
-    aktif: true,
-    baslik: "AlmanBahis",
-    altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-    resim: "/almanbahis-spinclub.png",
-    url: "https://fdrct.co/SPNCLB",
-    renk: "#f97316"
-  },
+      {
+        aktif: true,
+        baslik: "Esbet",
+        altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
+        resim: "/esbet-logo.png",
+        url: "https://partner.clickesaff.com/imp/esbet/4561",
+        renk: "#f97316"
+      },
+      {
+        aktif: true,
+        baslik: "AlmanBahis",
+        altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
+        resim: "/almanbahis-spinclub.png",
+        url: "https://fdrct.co/SPNCLB",
+        renk: "#f97316"
+      },
       {
         aktif: false,
         baslik: "Sponsorluk & Reklam Alanı",
@@ -351,45 +351,7 @@
       }
     ];
 
-    // 19 Site Listesi:
-    // logo alanına resim URL'si eklerseniz otomatik logo gösterilir.
-    // Boş bırakılırsa sitenin rengine özel modern harf rozeti görünür.
-   let SITE_LISTESI = [
-      { ad: "Elitcasino", url: "https://www.elitcasino811.com", logo: "", renk: "#f59e0b" },
-      { ad: "Imajbet", url: "https://imajbet1669.com", logo: "", renk: "#ec4899" },
-      { ad: "Egebet", url: "https://www.egebet570.com", logo: "", renk: "#06b6d4" },
-      { ad: "Pusulabet", url: "https://www.pusulabet5072.com", logo: "", renk: "#3b82f6" },
-      { ad: "Kavbet", url: "https://www.kavbet1052.com", logo: "", renk: "#a78bfa" },
-      { ad: "Palacebet", url: "https://palacebet1149.com", logo: "", renk: "#eab308" },
-      { ad: "Kingjoker", url: "https://kingjoker1111.com", logo: "", renk: "#ef4444" },
-      { ad: "Betgit", url: "https://betgit1192.com", logo: "", renk: "#10b981" },
-      { ad: "Marsbahis", url: "http://4117marsbahis.com", logo: "", renk: "#f97316" },
-      { ad: "Gettobet", url: "https://gettobet537.com", logo: "", renk: "#14b8a6" },
-      { ad: "Yekbet", url: "https://www.yekbet151.com", logo: "", renk: "#6366f1" },
-      { ad: "Betim", url: "https://betim136.com", logo: "", renk: "#22c55e" },
-      { ad: "Jojobet", url: "https://www.jojobet10233.com", logo: "", renk: "#c084fc" },
-      { ad: "Matbet", url: "https://www.matbet1058.com", logo: "", renk: "#38bdf8" },
-      { ad: "Betbey", url: "https://betbey915.com", logo: "", renk: "#fb7185" },
-      { ad: "Bayconticasino", url: "https://bayconticasino424.com", logo: "", renk: "#e879f9" },
-      { ad: "Piabet", url: "https://817piabet.com", logo: "", renk: "#84cc16" },
-      { ad: "Megabahis", url: "https://megabahis971.com", logo: "", renk: "#fb923c" },
-      { ad: "Grandpashabet", url: "https://grandpashabet9101.com", logo: "", renk: "#fbbf24" }
-    ];
-
-    async function siteleriYukle() {
-      try {
-        const res = await fetch(`/links.json?v=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("links.json okunamadı");
-        const data = await res.json();
-        if (Array.isArray(data.sites) && data.sites.length > 0) {
-          SITE_LISTESI = data.sites;
-        }
-      } catch (err) {
-        console.warn("Yedek site listesi kullanılıyor:", err);
-      }
-    }
-
-    // URL'den sade alan adını çıkar (ör: www.egebet569.com -> egebet569.com)
+    // URL'den sade alan adını çıkar
     function domainKisa(url) {
       try {
         return new URL(url).hostname.replace(/^www\./, "");
@@ -424,28 +386,28 @@
 
           if (slot.resim) {
             el.innerHTML = `
-      <div class="flex flex-1 items-center gap-4 min-w-0">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#0d1517] border border-white/10 p-1.5 flex items-center justify-center overflow-hidden">
-          <img
-            src="${slot.resim}"
-            alt="${slot.baslik}"
-            class="w-full h-full object-contain rounded-lg"
-            onerror="this.closest('div').style.display='none'"
-          />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
-          </div>
-          <h3 class="truncate font-display text-base sm:text-lg font-bold text-white leading-tight">${slot.baslik}</h3>
-          <p class="text-xs text-slate-300 leading-snug mt-0.5 break-words">${slot.altBaslik || ""}</p>
-        </div>
-        <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
-          Giriş Yap →
-        </span>
-      </div>
-    `;
-  } else {
+              <div class="flex flex-1 items-center gap-4 min-w-0">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#0d1517] border border-white/10 p-1.5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="${slot.resim}"
+                    alt="${slot.baslik}"
+                    class="w-full h-full object-contain rounded-lg"
+                    onerror="this.closest('div').style.display='none'"
+                  />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
+                  </div>
+                  <h3 class="truncate font-display text-base sm:text-lg font-bold text-white leading-tight">${slot.baslik}</h3>
+                  <p class="text-xs text-slate-300 leading-snug mt-0.5 break-words">${slot.altBaslik || ""}</p>
+                </div>
+                <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
+                  Giriş Yap →
+                </span>
+              </div>
+            `;
+          } else {
             el.innerHTML = `
               <div class="min-w-0">
                 <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
@@ -486,7 +448,7 @@
       });
     }
 
-    // 19 sitelik açık editorial listeyi oluştur
+    // Arama çubuğunu yalnızca aktif sponsorlarda filtrele
     function siteleriOlustur(filtreMetni = "") {
       const listeEl = document.getElementById("site-list");
       const bosEl = document.getElementById("bos-sonuc");
@@ -499,14 +461,15 @@
       if (aranan.length === 0) {
         sifirlaBtn.classList.add("hidden");
         bosEl.classList.add("hidden");
-        sayiEl.textContent = "Aramak için site adı yazın";
+        sayiEl.textContent = "Aramak için sponsor adı yazın";
         return;
       }
 
       sifirlaBtn.classList.remove("hidden");
 
-      const filtrelenmis = SITE_LISTESI.filter((site) =>
-        site.ad.toLocaleLowerCase("tr-TR").includes(aranan) ||
+      const aktifSponsorlar = SPONSORLAR.filter((slot) => slot.aktif && slot.url);
+      const filtrelenmis = aktifSponsorlar.filter((site) =>
+        site.baslik.toLocaleLowerCase("tr-TR").includes(aranan) ||
         domainKisa(site.url).toLocaleLowerCase("tr-TR").includes(aranan)
       );
 
@@ -528,16 +491,16 @@
         row.className = "site-row flex items-center justify-between gap-4 px-2 py-3.5 sm:px-3 sm:py-4";
         row.style.setProperty("--row-color", renk);
 
-        const logoHtml = site.logo
-          ? `<img src="${site.logo}" alt="${site.ad}" class="h-10 w-10 shrink-0 rounded-full object-cover" onerror="this.style.display='none'" />`
-          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold text-slate-950" style="background-color: ${renk}">${basHarfler(site.ad)}</div>`;
+        const logoHtml = site.resim
+          ? `<img src="${site.resim}" alt="${site.baslik}" class="h-10 w-10 shrink-0 rounded-full object-cover" onerror="this.style.display='none'" />`
+          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold text-slate-950" style="background-color: ${renk}">${basHarfler(site.baslik)}</div>`;
 
         row.innerHTML = `
           <div class="flex min-w-0 items-center gap-3.5 sm:gap-4">
             ${logoHtml}
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="truncate font-display text-sm font-bold text-white sm:text-base">${site.ad}</span>
+                <span class="truncate font-display text-sm font-bold text-white sm:text-base">${site.baslik}</span>
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" title="Güncel"></span>
               </div>
               <p class="truncate text-xs text-slate-500">${domainKisa(site.url)}</p>
@@ -554,14 +517,13 @@
       });
     }
 
-   document.addEventListener("DOMContentLoaded", async () => {
-  document.getElementById("header-telegram-btn").href = REKLAM_ILETISIM_LINKI;
-  document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
-  document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("header-telegram-btn").href = REKLAM_ILETISIM_LINKI;
+      document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
+      document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
 
-  sponsorlariOlustur();
-  await siteleriYukle();
-  siteleriOlustur();
+      sponsorlariOlustur();
+      siteleriOlustur();
 
       const aramaInput = document.getElementById("arama-input");
       const sifirlaBtn = document.getElementById("arama-sifirla");
