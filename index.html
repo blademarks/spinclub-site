@@ -134,6 +134,7 @@
       <button
         id="overlay-kapat-btn"
         type="button"
+        onclick="overlayKapat()"
         class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-transform hover:scale-[1.02] sm:w-auto sm:px-10"
       >
         Devam Et
@@ -477,4 +478,66 @@
                 <span class="truncate font-display text-sm font-bold text-white sm:text-base">${site.baslik}</span>
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" title="Güncel"></span>
               </div>
-              <p class="truncate text-
+              <p class="truncate text-xs text-slate-500">${domainKisa(site.url)}</p>
+            </div>
+          </div>
+
+          <span class="row-action inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm">
+            Giriş Yap
+            <span aria-hidden="true">→</span>
+          </span>
+        `;
+
+        listeEl.appendChild(row);
+      });
+    }
+
+    function overlayKapat() {
+      const overlayEl = document.getElementById("giris-overlay");
+      if (!overlayEl || overlayEl.classList.contains("kapaniyor")) return;
+      overlayEl.classList.add("kapaniyor");
+      setTimeout(() => {
+        overlayEl.style.display = "none";
+      }, 260);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("header-telegram-btn").href = REKLAM_ILETISIM_LINKI;
+      document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
+      document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
+
+      sponsorlariOlustur();
+      siteleriOlustur();
+
+      const aramaInput = document.getElementById("arama-input");
+      const sifirlaBtn = document.getElementById("arama-sifirla");
+      const bosTemizleBtn = document.getElementById("bos-temizle-btn");
+
+      function temizle() {
+        aramaInput.value = "";
+        siteleriOlustur("");
+        aramaInput.focus();
+      }
+
+      aramaInput.addEventListener("input", (e) => {
+        siteleriOlustur(e.target.value);
+      });
+
+      sifirlaBtn.addEventListener("click", temizle);
+      bosTemizleBtn.addEventListener("click", temizle);
+
+      const overlayEl = document.getElementById("giris-overlay");
+      const overlayKapatBtn = document.getElementById("overlay-kapat-btn");
+
+      if (overlayKapatBtn) {
+        overlayKapatBtn.addEventListener("click", overlayKapat);
+      }
+      if (overlayEl) {
+        overlayEl.addEventListener("click", (e) => {
+          if (e.target === overlayEl) overlayKapat();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
