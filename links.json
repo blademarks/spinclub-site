@@ -1,24 +1,176 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "sites": [
-    { "ad": "Elitcasino", "prefix": "https://www.elitcasino", "numara": 811, "suffix": ".com", "url": "https://www.elitcasino811.com", "logo": "", "renk": "#f59e0b" },
-    { "ad": "Imajbet", "prefix": "https://imajbet", "numara": 1669, "suffix": ".com", "url": "https://imajbet1669.com", "logo": "", "renk": "#ec4899" },
-    { "ad": "Egebet", "prefix": "https://www.egebet", "numara": 570, "suffix": ".com", "url": "https://www.egebet570.com", "logo": "", "renk": "#06b6d4" },
-    { "ad": "Pusulabet", "prefix": "https://www.pusulabet", "numara": 5072, "suffix": ".com", "url": "https://www.pusulabet5072.com", "logo": "", "renk": "#3b82f6" },
-    { "ad": "Kavbet", "prefix": "https://www.kavbet", "numara": 1052, "suffix": ".com", "url": "https://www.kavbet1052.com", "logo": "", "renk": "#a78bfa" },
-    { "ad": "Palacebet", "prefix": "https://palacebet", "numara": 1149, "suffix": ".com", "url": "https://palacebet1149.com", "logo": "", "renk": "#eab308" },
-    { "ad": "Kingjoker", "prefix": "https://kingjoker", "numara": 1111, "suffix": ".com", "url": "https://kingjoker1111.com", "logo": "", "renk": "#ef4444" },
-    { "ad": "Betgit", "prefix": "https://betgit", "numara": 1192, "suffix": ".com", "url": "https://betgit1192.com", "logo": "", "renk": "#10b981" },
-    { "ad": "Marsbahis", "prefix": "http://", "numara": 4117, "suffix": "marsbahis.com", "url": "http://4117marsbahis.com", "logo": "", "renk": "#f97316" },
-    { "ad": "Gettobet", "prefix": "https://gettobet", "numara": 537, "suffix": ".com", "url": "https://gettobet537.com", "logo": "", "renk": "#14b8a6" },
-    { "ad": "Yekbet", "prefix": "https://www.yekbet", "numara": 151, "suffix": ".com", "url": "https://www.yekbet151.com", "logo": "", "renk": "#6366f1" },
-    { "ad": "Betim", "prefix": "https://betim", "numara": 136, "suffix": ".com", "url": "https://betim136.com", "logo": "", "renk": "#22c55e" },
-    { "ad": "Jojobet", "prefix": "https://www.jojobet", "numara": 10233, "suffix": ".com", "url": "https://www.jojobet10233.com", "logo": "", "renk": "#c084fc" },
-    { "ad": "Matbet", "prefix": "https://www.matbet", "numara": 1058, "suffix": ".com", "url": "https://www.matbet1058.com", "logo": "", "renk": "#38bdf8" },
-    { "ad": "Betbey", "prefix": "https://betbey", "numara": 915, "suffix": ".com", "url": "https://betbey915.com", "logo": "", "renk": "#fb7185" },
-    { "ad": "Bayconticasino", "prefix": "https://bayconticasino", "numara": 424, "suffix": ".com", "url": "https://bayconticasino424.com", "logo": "", "renk": "#e879f9" },
-    { "ad": "Piabet", "prefix": "https://", "numara": 817, "suffix": "piabet.com", "url": "https://817piabet.com", "logo": "", "renk": "#84cc16" },
-    { "ad": "Megabahis", "prefix": "https://megabahis", "numara": 971, "suffix": ".com", "url": "https://megabahis971.com", "logo": "", "renk": "#fb923c" },
-    { "ad": "Grandpashabet", "prefix": "https://grandpashabet", "numara": 9101, "suffix": ".com", "url": "https://grandpashabet9101.com", "logo": "", "renk": "#fbbf24" }
+    {
+      "ad": "Elitcasino",
+      "prefix": "https://www.elitcasino",
+      "numara": 811,
+      "suffix": ".com",
+      "url": "https://www.elitcasino811.com",
+      "logo": "",
+      "renk": "#f59e0b"
+    },
+    {
+      "ad": "Imajbet",
+      "prefix": "https://imajbet",
+      "numara": 1669,
+      "suffix": ".com",
+      "url": "https://imajbet1669.com",
+      "logo": "",
+      "renk": "#ec4899"
+    },
+    {
+      "ad": "Egebet",
+      "prefix": "https://www.egebet",
+      "numara": 570,
+      "suffix": ".com",
+      "url": "https://www.egebet570.com",
+      "logo": "",
+      "renk": "#06b6d4"
+    },
+    {
+      "ad": "Pusulabet",
+      "prefix": "https://www.pusulabet",
+      "numara": 5072,
+      "suffix": ".com",
+      "url": "https://www.pusulabet5072.com",
+      "logo": "",
+      "renk": "#3b82f6"
+    },
+    {
+      "ad": "Kavbet",
+      "prefix": "https://www.kavbet",
+      "numara": 1052,
+      "suffix": ".com",
+      "url": "https://www.kavbet1052.com",
+      "logo": "",
+      "renk": "#a78bfa"
+    },
+    {
+      "ad": "Palacebet",
+      "prefix": "https://palacebet",
+      "numara": 1149,
+      "suffix": ".com",
+      "url": "https://palacebet1149.com",
+      "logo": "",
+      "renk": "#eab308"
+    },
+    {
+      "ad": "Kingjoker",
+      "prefix": "https://kingjoker",
+      "numara": 1111,
+      "suffix": ".com",
+      "url": "https://kingjoker1111.com",
+      "logo": "",
+      "renk": "#ef4444"
+    },
+    {
+      "ad": "Betgit",
+      "prefix": "https://betgit",
+      "numara": 1192,
+      "suffix": ".com",
+      "url": "https://betgit1192.com",
+      "logo": "",
+      "renk": "#10b981"
+    },
+    {
+      "ad": "Marsbahis",
+      "prefix": "http://",
+      "numara": 4117,
+      "suffix": "marsbahis.com",
+      "url": "http://4117marsbahis.com",
+      "logo": "",
+      "renk": "#f97316"
+    },
+    {
+      "ad": "Gettobet",
+      "prefix": "https://gettobet",
+      "numara": 538,
+      "suffix": ".com",
+      "url": "https://gettobet538.com",
+      "logo": "",
+      "renk": "#14b8a6"
+    },
+    {
+      "ad": "Yekbet",
+      "prefix": "https://www.yekbet",
+      "numara": 151,
+      "suffix": ".com",
+      "url": "https://www.yekbet151.com",
+      "logo": "",
+      "renk": "#6366f1"
+    },
+    {
+      "ad": "Betim",
+      "prefix": "https://betim",
+      "numara": 136,
+      "suffix": ".com",
+      "url": "https://betim136.com",
+      "logo": "",
+      "renk": "#22c55e"
+    },
+    {
+      "ad": "Jojobet",
+      "prefix": "https://www.jojobet",
+      "numara": 10233,
+      "suffix": ".com",
+      "url": "https://www.jojobet10233.com",
+      "logo": "",
+      "renk": "#c084fc"
+    },
+    {
+      "ad": "Matbet",
+      "prefix": "https://www.matbet",
+      "numara": 1058,
+      "suffix": ".com",
+      "url": "https://www.matbet1058.com",
+      "logo": "",
+      "renk": "#38bdf8"
+    },
+    {
+      "ad": "Betbey",
+      "prefix": "https://betbey",
+      "numara": 915,
+      "suffix": ".com",
+      "url": "https://betbey915.com",
+      "logo": "",
+      "renk": "#fb7185"
+    },
+    {
+      "ad": "Bayconticasino",
+      "prefix": "https://bayconticasino",
+      "numara": 424,
+      "suffix": ".com",
+      "url": "https://bayconticasino424.com",
+      "logo": "",
+      "renk": "#e879f9"
+    },
+    {
+      "ad": "Piabet",
+      "prefix": "https://",
+      "numara": 817,
+      "suffix": "piabet.com",
+      "url": "https://817piabet.com",
+      "logo": "",
+      "renk": "#84cc16"
+    },
+    {
+      "ad": "Megabahis",
+      "prefix": "https://megabahis",
+      "numara": 971,
+      "suffix": ".com",
+      "url": "https://megabahis971.com",
+      "logo": "",
+      "renk": "#fb923c"
+    },
+    {
+      "ad": "Grandpashabet",
+      "prefix": "https://grandpashabet",
+      "numara": 9101,
+      "suffix": ".com",
+      "url": "https://grandpashabet9101.com",
+      "logo": "",
+      "renk": "#fbbf24"
+    }
   ]
 }
