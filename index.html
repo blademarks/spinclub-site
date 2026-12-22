@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpinCLUB — Güncel Giriş & Sponsorlar</title>
-  <link id="favicon-link" rel="icon" type="image/jpeg" href="/spnn.jpeg" />
-  <link rel="apple-touch-icon" href="/spnn.jpeg" />
+  <link id="favicon-link" rel="icon" type="image/jpeg" href="/spnn.jpeg?v=3" />
+  <link rel="shortcut icon" type="image/jpeg" href="/spnn.jpeg?v=3" />
+  <link rel="apple-touch-icon" href="/spnn.jpeg?v=3" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -416,13 +417,13 @@
       const fav = document.getElementById("favicon-link");
       if (fav) {
         const probe = new Image();
-        probe.onload = () => { fav.href = "/spnn.jpeg"; };
+        probe.onload = () => { fav.href = "/spnn.jpeg?v=3"; };
         probe.onerror = () => {
           const probe2 = new Image();
-          probe2.onload = () => { fav.href = "/spnn_2.jpeg"; };
-          probe2.src = "/spnn_2.jpeg";
+          probe2.onload = () => { fav.href = "/spnn_2.jpeg?v=3"; };
+          probe2.src = "/spnn_2.jpeg?v=3";
         };
-        probe.src = "/spnn.jpeg";
+        probe.src = "/spnn.jpeg?v=3";
       }
     }
 
