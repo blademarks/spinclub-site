@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpinCLUB — Güncel Giriş & Sponsorlar</title>
-  <link rel="icon" type="image/jpeg" href="/spnclb_2.jpg" />
-  <link rel="apple-touch-icon" href="/spnclb_2.jpg" />
+  <link rel="icon" type="image/jpeg" href="/spnn.jpeg" />
+  <link rel="apple-touch-icon" href="/spnn.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,23 +15,66 @@
       color-scheme: dark;
     }
     body {
-      background-color: #0b0912;
-      color: #f4f3f8;
+      background-color: #0d0e12;
+      color: #f3f4f6;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-image:
-        radial-gradient(ellipse 65% 45% at 10% -5%, rgba(168, 85, 247, 0.14), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 92% 0%, rgba(245, 185, 66, 0.10), transparent 55%),
-        radial-gradient(ellipse 50% 40% at 50% 105%, rgba(126, 34, 206, 0.08), transparent 60%);
-      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     h1, h2, h3, .font-display {
       font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     }
 
+    /* Arka Plan Logosu (spnn.jpeg) */
+    .bg-watermark-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .bg-watermark-img {
+      width: min(92vw, 720px);
+      height: auto;
+      object-fit: contain;
+      opacity: 0.16;
+      filter: brightness(0.55) contrast(1.05);
+      mix-blend-mode: lighten;
+    }
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 15%, rgba(13, 14, 18, 0.72) 60%, #0d0e12 92%);
+    }
+
+    /* Kayan Logolu Şerit (Marquee) */
+    .marquee-mask {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 1rem;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     .banner-strip {
       position: relative;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .banner-strip::before {
       content: "";
@@ -39,17 +82,18 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 4px;
-      background: var(--strip-accent, #f59e0b);
+      width: 3px;
+      background: var(--strip-accent, #f5b942);
       border-radius: 999px 0 0 999px;
     }
     .banner-strip:hover {
       background-color: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .site-row {
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      transition: background-color 0.18s ease, padding-left 0.18s ease;
+      transition: background-color 0.18s ease;
     }
     .site-row:first-child {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -64,13 +108,13 @@
     }
 
     .row-action {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f4f6fb;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .search-underline {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       transition: border-color 0.2s ease;
     }
     .search-underline:focus {
@@ -79,7 +123,7 @@
 
     @keyframes subtlePulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+      50% { opacity: 0.4; }
     }
     .status-dot {
       animation: subtlePulse 2.2s ease-in-out infinite;
@@ -102,19 +146,26 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased">
+<body class="min-h-screen antialiased relative">
 
+  <!-- Sabit Arka Plan Logosu -->
+  <div class="bg-watermark-wrap" aria-hidden="true">
+    <img src="/spnn.jpeg" alt="" class="bg-watermark-img" />
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Giriş Overlay -->
   <div
     id="giris-overlay"
     role="dialog"
     aria-modal="true"
     aria-labelledby="giris-uyari-baslik"
-    class="giris-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-5 backdrop-blur-md"
+    class="giris-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-md"
   >
-    <div class="w-full max-w-md border-y border-amber-400/40 bg-[#120d1d]/95 px-6 py-8 text-center shadow-2xl shadow-purple-950/60">
-      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-amber-400/70 bg-[#1a1329] shadow-lg shadow-purple-900/50">
+    <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#15171e]/95 px-6 py-8 text-center shadow-2xl">
+      <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-amber-400/50 bg-[#0d0e12]">
         <img
-          src="spnclb_2.jpg"
+          src="/spnn.jpeg"
           alt="SpinCLUB"
           class="h-full w-full object-cover"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -126,29 +177,31 @@
         </span>
       </div>
       <h2 id="giris-uyari-baslik" class="font-display text-2xl font-extrabold tracking-tight text-white">
-        Spin<span class="bg-gradient-to-r from-amber-300 via-yellow-400 to-purple-400 bg-clip-text text-transparent">CLUB</span>
+        Spin<span class="text-amber-400">CLUB</span>
       </h2>
-      <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+      <p class="mt-3 text-sm leading-relaxed text-slate-300">
         Güncel ve sponsor sitelerimize buradan ulaşabilirsiniz.
       </p>
       <button
         id="overlay-kapat-btn"
         type="button"
         onclick="overlayKapat()"
-        class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-transform hover:scale-[1.02] sm:w-auto sm:px-10"
+        class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-amber-400 px-8 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300 sm:w-auto"
       >
         Devam Et
       </button>
     </div>
   </div>
 
-  <div class="mx-auto w-full max-w-4xl px-5 py-6 sm:px-8 sm:py-10">
+  <!-- Ana İçerik -->
+  <div class="relative z-10 mx-auto w-full max-w-5xl px-5 py-6 sm:px-8 sm:py-8">
 
+    <!-- Üst Header -->
     <header class="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
       <div class="flex items-center gap-3">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-amber-400/70 bg-[#1a1329] shadow-md shadow-purple-900/50 sm:h-12 sm:w-12">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-amber-400/50 bg-[#15171e] sm:h-12 sm:w-12">
           <img
-            src="spnclb_2.jpg"
+            src="/spnn.jpeg"
             alt="SpinCLUB"
             class="h-full w-full object-cover"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -161,7 +214,7 @@
         </div>
         <div class="flex flex-col leading-tight">
           <a href="#" class="font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-            Spin<span class="bg-gradient-to-r from-amber-300 via-yellow-400 to-purple-400 bg-clip-text text-transparent">CLUB</span>
+            Spin<span class="text-amber-400">CLUB</span>
           </a>
           <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
             <span class="status-dot h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
@@ -175,33 +228,58 @@
         href="https://t.me/Siny0R"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-purple-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-purple-900/40 transition-colors hover:from-purple-500 hover:to-purple-400 sm:text-sm"
+        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#15171e]/90 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-amber-400/50 hover:text-amber-300 sm:text-sm"
       >
-        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="h-4 w-4 fill-current text-sky-400" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
         </svg>
         <span class="hidden sm:inline">Reklam</span> İletişimi
       </a>
     </header>
 
-    <div class="mt-4 flex items-center gap-2 border-b border-white/10 pb-4 text-xs text-slate-300 sm:text-sm">
-      <span class="status-dot h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
-      <p>Güncel ve sponsor sitelerimize buradan ulaşabilirsiniz.</p>
-    </div>
+    <!-- Üstte Logolu Kayan Sponsor Şeridi -->
+    <section class="mt-4 border-b border-white/10 pb-4" aria-label="Aktif Sponsorlar Şeridi">
+      <div class="marquee-mask w-full py-1">
+        <div id="marquee-track" class="marquee-track"></div>
+      </div>
+    </section>
 
-    <main class="mt-8 space-y-12">
+    <main class="mt-8 space-y-10">
 
+      <!-- 1. VIP SPONSORLAR (En Üstte - Boş Slotlar) -->
+      <section aria-labelledby="vip-sponsor-baslik">
+        <div class="mb-4 flex items-baseline justify-between gap-2">
+          <h2 id="vip-sponsor-baslik" class="font-display text-xs font-bold uppercase tracking-widest text-purple-400 sm:text-sm">
+            VIP Sponsorlar
+          </h2>
+          <span class="text-xs text-slate-400">3 özel alan</span>
+        </div>
+        <div id="vip-sponsor-list" class="grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+      </section>
+
+      <!-- 2. ANA SPONSORLAR (Bir Altta - Boş Slotlar) -->
+      <section aria-labelledby="ana-sponsor-baslik">
+        <div class="mb-4 flex items-baseline justify-between gap-2">
+          <h2 id="ana-sponsor-baslik" class="font-display text-xs font-bold uppercase tracking-widest text-amber-400 sm:text-sm">
+            Ana Sponsorlar
+          </h2>
+          <span class="text-xs text-slate-400">2 ana alan</span>
+        </div>
+        <div id="ana-sponsor-list" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+      </section>
+
+      <!-- 3. SPONSORLAR (Mevcut 5 Aktif Site + 1 Boş Slot) -->
       <section aria-labelledby="sponsor-baslik">
         <div class="mb-4 flex items-baseline justify-between gap-2">
-          <h2 id="sponsor-baslik" class="font-display text-sm font-bold uppercase tracking-widest text-amber-400">
-            Öne Çıkan Sponsorlar
+          <h2 id="sponsor-baslik" class="font-display text-xs font-bold uppercase tracking-widest text-emerald-400 sm:text-sm">
+            Sponsorlar
           </h2>
           <span class="text-xs text-slate-400">6 sponsor alanı</span>
         </div>
-
         <div id="sponsor-list" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </section>
 
+      <!-- Arama -->
       <section aria-label="Site Arama">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div class="relative w-full">
@@ -230,6 +308,7 @@
         </div>
       </section>
 
+      <!-- Arama Sonuçları -->
       <section aria-labelledby="liste-baslik">
         <h2 id="liste-baslik" class="sr-only">Sponsor Arama Sonuçları</h2>
         <div id="site-list" class="w-full"></div>
@@ -238,7 +317,7 @@
           <button
             id="bos-temizle-btn"
             type="button"
-            class="mt-3 text-xs font-semibold text-sky-400 underline underline-offset-4 transition-colors hover:text-sky-300"
+            class="mt-3 text-xs font-semibold text-amber-400 underline underline-offset-4 transition-colors hover:text-amber-300"
           >
             Aramayı temizle
           </button>
@@ -345,61 +424,98 @@
         : temiz.toLocaleUpperCase("tr-TR");
     }
 
+    function marqueeOlustur() {
+      const track = document.getElementById("marquee-track");
+      const aktifler = SPONSORLAR.filter((s) => s.aktif && s.url);
+      if (!track || aktifler.length === 0) return;
+
+      const ogeler = [...aktifler, ...aktifler, ...aktifler, ...aktifler];
+      track.innerHTML = ogeler.map((site) => `
+        <a
+          href="${site.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#15171e]/85 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+        >
+          <img
+            src="${site.resim}"
+            alt="${site.baslik}"
+            class="h-6 w-6 rounded-full object-contain bg-[#0d0e12] p-0.5"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-slate-950" style="background-color:${site.renk || '#f5b942'}">${basHarfler(site.baslik)}</span>
+          <span class="whitespace-nowrap">${site.baslik}</span>
+        </a>
+      `).join("");
+    }
+
+    function bosSlotlarOlustur(kapsayiciId, adet, etiket, vurguRengi) {
+      const kapsayici = document.getElementById(kapsayiciId);
+      if (!kapsayici) return;
+      kapsayici.innerHTML = "";
+
+      for (let i = 0; i < adet; i++) {
+        const kart = document.createElement("a");
+        kart.href = REKLAM_ILETISIM_LINKI;
+        kart.target = "_blank";
+        kart.rel = "noopener noreferrer";
+        kart.className = "flex items-center justify-between gap-3 rounded-xl border border-dashed border-white/15 bg-[#15171e]/60 px-4 py-5 transition-colors hover:border-white/30 hover:bg-white/[0.04]";
+        kart.innerHTML = `
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:${vurguRengi}">${etiket}</span>
+            <p class="mt-0.5 font-display text-sm font-semibold text-slate-200">Müsait Sponsor Alanı</p>
+            <p class="text-xs text-slate-500">Reklam için iletişime geçin</p>
+          </div>
+          <span class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300">
+            İletişim →
+          </span>
+        `;
+        kapsayici.appendChild(kart);
+      }
+    }
+
     function sponsorlariOlustur() {
       const kapsayici = document.getElementById("sponsor-list");
       kapsayici.innerHTML = "";
 
       SPONSORLAR.forEach((slot) => {
-        const renk = slot.renk || "#f59e0b";
+        const renk = slot.renk || "#f5b942";
 
         if (slot.aktif && slot.url) {
           const el = document.createElement("a");
           el.href = slot.url;
           el.target = "_blank";
           el.rel = "noopener noreferrer";
-          el.className = "banner-strip flex flex-col gap-4 overflow-hidden rounded-lg bg-white/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5";
+          el.className = "banner-strip flex flex-col gap-4 overflow-hidden rounded-xl border border-white/10 bg-[#15171e]/85 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5";
           el.style.setProperty("--strip-accent", renk);
 
-          if (slot.resim) {
-            el.innerHTML = `
-              <div class="flex flex-1 items-center gap-4 min-w-0">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#0d1517] border border-white/10 p-1.5 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="${slot.resim}"
-                    alt="${slot.baslik}"
-                    class="w-full h-full object-contain rounded-lg"
-                    onerror="this.closest('div').style.display='none'"
-                  />
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
-                  </div>
-                  <h3 class="truncate font-display text-base sm:text-lg font-bold text-white leading-tight">${slot.baslik}</h3>
-                  <p class="text-xs text-slate-300 leading-snug mt-0.5 break-words">${slot.altBaslik || ""}</p>
-                </div>
-                <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
-                  Giriş Yap →
-                </span>
+          el.innerHTML = `
+            <div class="flex flex-1 items-center gap-4 min-w-0">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#0d0e12] border border-white/10 p-1.5 flex items-center justify-center overflow-hidden">
+                <img
+                  src="${slot.resim}"
+                  alt="${slot.baslik}"
+                  class="w-full h-full object-contain rounded-lg"
+                  onerror="this.closest('div').style.display='none'"
+                />
               </div>
-            `;
-          } else {
-            el.innerHTML = `
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
-                <h3 class="mt-0.5 font-display text-base font-bold text-white">${slot.baslik}</h3>
-                <p class="mt-0.5 text-xs text-slate-400">${slot.altBaslik || ""}</p>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
+                </div>
+                <h3 class="truncate font-display text-base sm:text-lg font-bold text-white leading-tight">${slot.baslik}</h3>
+                <p class="text-xs text-slate-400 leading-snug mt-0.5 break-words">${slot.altBaslik || ""}</p>
               </div>
               <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
                 Giriş Yap →
               </span>
-            `;
-          }
+            </div>
+          `;
 
           kapsayici.appendChild(el);
         } else {
           const el = document.createElement("div");
-          el.className = "banner-strip flex flex-col gap-3 rounded-lg bg-white/[0.025] px-5 py-4 sm:flex-row sm:items-center sm:justify-between";
+          el.className = "banner-strip flex flex-col gap-3 rounded-xl border border-dashed border-white/15 bg-[#15171e]/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between";
           el.style.setProperty("--strip-accent", renk);
 
           el.innerHTML = `
@@ -467,7 +583,7 @@
         row.style.setProperty("--row-color", renk);
 
         const logoHtml = site.resim
-          ? `<img src="${site.resim}" alt="${site.baslik}" class="h-10 w-10 shrink-0 rounded-full object-cover" onerror="this.style.display='none'" />`
+          ? `<img src="${site.resim}" alt="${site.baslik}" class="h-10 w-10 shrink-0 rounded-full object-contain bg-[#0d0e12] p-0.5" onerror="this.style.display='none'" />`
           : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold text-slate-950" style="background-color: ${renk}">${basHarfler(site.baslik)}</div>`;
 
         row.innerHTML = `
@@ -506,6 +622,9 @@
       document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
       document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
 
+      marqueeOlustur();
+      bosSlotlarOlustur("vip-sponsor-list", 3, "VIP Sponsor", "#a855f7");
+      bosSlotlarOlustur("ana-sponsor-list", 2, "Ana Sponsor", "#f5b942");
       sponsorlariOlustur();
       siteleriOlustur();
 
