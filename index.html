@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpinCLUB — Güncel Giriş & Sponsorlar</title>
-  <link rel="icon" type="image/jpeg" href="/spnn.jpeg" />
-  <link rel="apple-touch-icon" href="/spnn.jpeg" />
+  <link id="favicon-link" rel="icon" type="image/jpeg" href="/spnn_2.jpeg" />
+  <link rel="apple-touch-icon" href="/spnn_2.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,7 +25,6 @@
       font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     }
 
-    /* Arka Plan Logosu (spnn.jpeg) */
     .bg-watermark-wrap {
       position: fixed;
       inset: 0;
@@ -52,7 +51,6 @@
       background: radial-gradient(circle at center, transparent 15%, rgba(13, 14, 18, 0.72) 60%, #0d0e12 92%);
     }
 
-    /* Kayan Logolu Şerit (Marquee) */
     .marquee-mask {
       overflow: hidden;
       mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
@@ -148,13 +146,11 @@
 </head>
 <body class="min-h-screen antialiased relative">
 
-  <!-- Sabit Arka Plan Logosu -->
   <div class="bg-watermark-wrap" aria-hidden="true">
-    <img src="/spnn.jpeg" alt="" class="bg-watermark-img" />
+    <img data-spin-logo src="/spnn_2.jpeg" alt="" class="bg-watermark-img" />
   </div>
   <div class="bg-vignette" aria-hidden="true"></div>
 
-  <!-- Giriş Overlay -->
   <div
     id="giris-overlay"
     role="dialog"
@@ -163,18 +159,13 @@
     class="giris-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-md"
   >
     <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#15171e]/95 px-6 py-8 text-center shadow-2xl">
-      <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-amber-400/50 bg-[#0d0e12]">
+      <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-amber-400/60 bg-[#0d0e12]">
         <img
-          src="/spnn.jpeg"
+          data-spin-logo
+          src="/spnn_2.jpeg"
           alt="SpinCLUB"
           class="h-full w-full object-cover"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
-        <span class="hidden h-full w-full items-center justify-center text-amber-400" aria-hidden="true">
-          <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/>
-          </svg>
-        </span>
       </div>
       <h2 id="giris-uyari-baslik" class="font-display text-2xl font-extrabold tracking-tight text-white">
         Spin<span class="text-amber-400">CLUB</span>
@@ -193,24 +184,17 @@
     </div>
   </div>
 
-  <!-- Ana İçerik -->
   <div class="relative z-10 mx-auto w-full max-w-5xl px-5 py-6 sm:px-8 sm:py-8">
 
-    <!-- Üst Header -->
     <header class="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
       <div class="flex items-center gap-3">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-amber-400/50 bg-[#15171e] sm:h-12 sm:w-12">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-amber-400/60 bg-[#15171e]">
           <img
-            src="/spnn.jpeg"
+            data-spin-logo
+            src="/spnn_2.jpeg"
             alt="SpinCLUB"
             class="h-full w-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <span class="hidden h-full w-full items-center justify-center text-amber-400" aria-hidden="true">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/>
-            </svg>
-          </span>
         </div>
         <div class="flex flex-col leading-tight">
           <a href="#" class="font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
@@ -237,7 +221,6 @@
       </a>
     </header>
 
-    <!-- Üstte Logolu Kayan Sponsor Şeridi -->
     <section class="mt-4 border-b border-white/10 pb-4" aria-label="Aktif Sponsorlar Şeridi">
       <div class="marquee-mask w-full py-1">
         <div id="marquee-track" class="marquee-track"></div>
@@ -246,7 +229,6 @@
 
     <main class="mt-8 space-y-10">
 
-      <!-- 1. VIP SPONSORLAR (En Üstte - Boş Slotlar) -->
       <section aria-labelledby="vip-sponsor-baslik">
         <div class="mb-4 flex items-baseline justify-between gap-2">
           <h2 id="vip-sponsor-baslik" class="font-display text-xs font-bold uppercase tracking-widest text-purple-400 sm:text-sm">
@@ -257,7 +239,6 @@
         <div id="vip-sponsor-list" class="grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
       </section>
 
-      <!-- 2. ANA SPONSORLAR (Bir Altta - Boş Slotlar) -->
       <section aria-labelledby="ana-sponsor-baslik">
         <div class="mb-4 flex items-baseline justify-between gap-2">
           <h2 id="ana-sponsor-baslik" class="font-display text-xs font-bold uppercase tracking-widest text-amber-400 sm:text-sm">
@@ -268,7 +249,6 @@
         <div id="ana-sponsor-list" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </section>
 
-      <!-- 3. SPONSORLAR (Mevcut 5 Aktif Site + 1 Boş Slot) -->
       <section aria-labelledby="sponsor-baslik">
         <div class="mb-4 flex items-baseline justify-between gap-2">
           <h2 id="sponsor-baslik" class="font-display text-xs font-bold uppercase tracking-widest text-emerald-400 sm:text-sm">
@@ -279,7 +259,6 @@
         <div id="sponsor-list" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </section>
 
-      <!-- Arama -->
       <section aria-label="Site Arama">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div class="relative w-full">
@@ -308,7 +287,6 @@
         </div>
       </section>
 
-      <!-- Arama Sonuçları -->
       <section aria-labelledby="liste-baslik">
         <h2 id="liste-baslik" class="sr-only">Sponsor Arama Sonuçları</h2>
         <div id="site-list" class="w-full"></div>
@@ -357,6 +335,7 @@
   <script>
     const REKLAM_ILETISIM_LINKI = "https://t.me/Siny0R";
     const DESTEK_ILETISIM_LINKI = "https://t.me/CabbaRHalllederr";
+    const LOGO_ADAYLARI = ["/spnn_2.jpeg", "/spnn.jpeg", "/spnclb_2.jpg"];
 
     const SPONSORLAR = [
       {
@@ -408,6 +387,31 @@
         renk: "#ec4899"
       }
     ];
+
+    function logoFallbackKur() {
+      const imgs = document.querySelectorAll("img[data-spin-logo]");
+      imgs.forEach((img) => {
+        let idx = 0;
+        img.addEventListener("error", () => {
+          idx += 1;
+          if (idx < LOGO_ADAYLARI.length) {
+            img.src = LOGO_ADAYLARI[idx];
+          }
+        });
+      });
+
+      const fav = document.getElementById("favicon-link");
+      if (fav) {
+        const probe = new Image();
+        probe.onload = () => { fav.href = "/spnn_2.jpeg"; };
+        probe.onerror = () => {
+          const probe2 = new Image();
+          probe2.onload = () => { fav.href = "/spnn.jpeg"; };
+          probe2.src = "/spnn.jpeg";
+        };
+        probe.src = "/spnn_2.jpeg";
+      }
+    }
 
     function domainKisa(url) {
       try {
@@ -622,6 +626,7 @@
       document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
       document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
 
+      logoFallbackKur();
       marqueeOlustur();
       bosSlotlarOlustur("vip-sponsor-list", 3, "VIP Sponsor", "#a855f7");
       bosSlotlarOlustur("ana-sponsor-list", 2, "Ana Sponsor", "#f5b942");
