@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpinCLUB — Güncel Giriş & Sponsorlar</title>
-  <link id="favicon-link" rel="icon" type="image/jpeg" href="/spnn_2.jpeg" />
-  <link rel="apple-touch-icon" href="/spnn_2.jpeg" />
+  <link id="favicon-link" rel="icon" type="image/jpeg" href="/spnn.jpeg" />
+  <link rel="apple-touch-icon" href="/spnn.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,6 +25,7 @@
       font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     }
 
+    /* Sabit Arka Plan Logosu (Hafif Karartılmış) */
     .bg-watermark-wrap {
       position: fixed;
       inset: 0;
@@ -34,21 +35,25 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245, 185, 66, 0.08), transparent 55%),
+        #0d0e12;
     }
     .bg-watermark-img {
-      width: min(92vw, 720px);
+      width: min(96vw, 820px);
       height: auto;
       object-fit: contain;
-      opacity: 0.16;
-      filter: brightness(0.55) contrast(1.05);
-      mix-blend-mode: lighten;
+      opacity: 0.24;
+      filter: brightness(0.68) contrast(1.08);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 36%, rgba(0, 0, 0, 0.35) 68%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 36%, rgba(0, 0, 0, 0.35) 68%, transparent 92%);
     }
     .bg-vignette {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: radial-gradient(circle at center, transparent 15%, rgba(13, 14, 18, 0.72) 60%, #0d0e12 92%);
+      background: linear-gradient(180deg, rgba(13, 14, 18, 0.48) 0%, rgba(13, 14, 18, 0.22) 50%, rgba(13, 14, 18, 0.62) 100%);
     }
 
     .marquee-mask {
@@ -147,7 +152,7 @@
 <body class="min-h-screen antialiased relative">
 
   <div class="bg-watermark-wrap" aria-hidden="true">
-    <img data-spin-logo src="/spnn_2.jpeg" alt="" class="bg-watermark-img" />
+    <img data-spin-logo src="/spnn.jpeg" alt="" class="bg-watermark-img" />
   </div>
   <div class="bg-vignette" aria-hidden="true"></div>
 
@@ -162,7 +167,7 @@
       <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-amber-400/60 bg-[#0d0e12]">
         <img
           data-spin-logo
-          src="/spnn_2.jpeg"
+          src="/spnn.jpeg"
           alt="SpinCLUB"
           class="h-full w-full object-cover"
         />
@@ -191,7 +196,7 @@
         <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-amber-400/60 bg-[#15171e]">
           <img
             data-spin-logo
-            src="/spnn_2.jpeg"
+            src="/spnn.jpeg"
             alt="SpinCLUB"
             class="h-full w-full object-cover"
           />
@@ -212,7 +217,7 @@
         href="https://t.me/Siny0R"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#15171e]/90 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-amber-400/50 hover:text-amber-300 sm:text-sm"
+        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#15171e]/85 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-amber-400/50 hover:text-amber-300 sm:text-sm"
       >
         <svg class="h-4 w-4 fill-current text-sky-400" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -335,333 +340,11 @@
   <script>
     const REKLAM_ILETISIM_LINKI = "https://t.me/Siny0R";
     const DESTEK_ILETISIM_LINKI = "https://t.me/CabbaRHalllederr";
-    const LOGO_ADAYLARI = ["/spnn_2.jpeg", "/spnn.jpeg", "/spnclb_2.jpg"];
+    const LOGO_ADAYLARI = ["/spnn.jpeg", "/spnn_2.jpeg", "/spnclb_2.jpg"];
 
     const SPONSORLAR = [
       {
         aktif: true,
         baslik: "Esbet",
         altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-        resim: "/esbet-logo.png",
-        url: "https://partner.clickesaff.com/imp/esbet/4561",
-        renk: "#f97316"
-      },
-      {
-        aktif: true,
-        baslik: "AlmanBahis",
-        altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-        resim: "/almanbahis-spinclub.png",
-        url: "https://fdrct.co/SPNCLB",
-        renk: "#f97316"
-      },
-      {
-        aktif: true,
-        baslik: "Gemini Bahis",
-        altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-        resim: "/geminibahis-spinclub.png",
-        url: "https://sshortly.org/q5sbuBC",
-        renk: "#38bdf8"
-      },
-      {
-        aktif: true,
-        baslik: "SuperTotobet",
-        altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-        resim: "/supertotobet.png",
-        url: "https://t.ly/D4qt3",
-        renk: "#a855f7"
-      },
-      {
-        aktif: true,
-        baslik: "Betim",
-        altBaslik: "Resmi sponsor platform ve güncel erişim bağlantısı.",
-        resim: "/betim.png",
-        url: "https://betimgira.com/46i8c4",
-        renk: "#f59e0b"
-      },
-      {
-        aktif: false,
-        baslik: "Sponsorluk & Reklam Alanı",
-        altBaslik: "Sınırlı sayıdaki özel sponsor alanlarından biri.",
-        resim: "",
-        url: "",
-        renk: "#ec4899"
-      }
-    ];
-
-    function logoFallbackKur() {
-      const imgs = document.querySelectorAll("img[data-spin-logo]");
-      imgs.forEach((img) => {
-        let idx = 0;
-        img.addEventListener("error", () => {
-          idx += 1;
-          if (idx < LOGO_ADAYLARI.length) {
-            img.src = LOGO_ADAYLARI[idx];
-          }
-        });
-      });
-
-      const fav = document.getElementById("favicon-link");
-      if (fav) {
-        const probe = new Image();
-        probe.onload = () => { fav.href = "/spnn_2.jpeg"; };
-        probe.onerror = () => {
-          const probe2 = new Image();
-          probe2.onload = () => { fav.href = "/spnn.jpeg"; };
-          probe2.src = "/spnn.jpeg";
-        };
-        probe.src = "/spnn_2.jpeg";
-      }
-    }
-
-    function domainKisa(url) {
-      try {
-        return new URL(url).hostname.replace(/^www\./, "");
-      } catch {
-        return url;
-      }
-    }
-
-    function basHarfler(ad) {
-      const temiz = ad.trim();
-      return temiz.length >= 2
-        ? temiz.slice(0, 2).toLocaleUpperCase("tr-TR")
-        : temiz.toLocaleUpperCase("tr-TR");
-    }
-
-    function marqueeOlustur() {
-      const track = document.getElementById("marquee-track");
-      const aktifler = SPONSORLAR.filter((s) => s.aktif && s.url);
-      if (!track || aktifler.length === 0) return;
-
-      const ogeler = [...aktifler, ...aktifler, ...aktifler, ...aktifler];
-      track.innerHTML = ogeler.map((site) => `
-        <a
-          href="${site.url}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#15171e]/85 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/[0.06]"
-        >
-          <img
-            src="${site.resim}"
-            alt="${site.baslik}"
-            class="h-6 w-6 rounded-full object-contain bg-[#0d0e12] p-0.5"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <span class="hidden h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-slate-950" style="background-color:${site.renk || '#f5b942'}">${basHarfler(site.baslik)}</span>
-          <span class="whitespace-nowrap">${site.baslik}</span>
-        </a>
-      `).join("");
-    }
-
-    function bosSlotlarOlustur(kapsayiciId, adet, etiket, vurguRengi) {
-      const kapsayici = document.getElementById(kapsayiciId);
-      if (!kapsayici) return;
-      kapsayici.innerHTML = "";
-
-      for (let i = 0; i < adet; i++) {
-        const kart = document.createElement("a");
-        kart.href = REKLAM_ILETISIM_LINKI;
-        kart.target = "_blank";
-        kart.rel = "noopener noreferrer";
-        kart.className = "flex items-center justify-between gap-3 rounded-xl border border-dashed border-white/15 bg-[#15171e]/60 px-4 py-5 transition-colors hover:border-white/30 hover:bg-white/[0.04]";
-        kart.innerHTML = `
-          <div class="min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:${vurguRengi}">${etiket}</span>
-            <p class="mt-0.5 font-display text-sm font-semibold text-slate-200">Müsait Sponsor Alanı</p>
-            <p class="text-xs text-slate-500">Reklam için iletişime geçin</p>
-          </div>
-          <span class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300">
-            İletişim →
-          </span>
-        `;
-        kapsayici.appendChild(kart);
-      }
-    }
-
-    function sponsorlariOlustur() {
-      const kapsayici = document.getElementById("sponsor-list");
-      kapsayici.innerHTML = "";
-
-      SPONSORLAR.forEach((slot) => {
-        const renk = slot.renk || "#f5b942";
-
-        if (slot.aktif && slot.url) {
-          const el = document.createElement("a");
-          el.href = slot.url;
-          el.target = "_blank";
-          el.rel = "noopener noreferrer";
-          el.className = "banner-strip flex flex-col gap-4 overflow-hidden rounded-xl border border-white/10 bg-[#15171e]/85 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5";
-          el.style.setProperty("--strip-accent", renk);
-
-          el.innerHTML = `
-            <div class="flex flex-1 items-center gap-4 min-w-0">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#0d0e12] border border-white/10 p-1.5 flex items-center justify-center overflow-hidden">
-                <img
-                  src="${slot.resim}"
-                  alt="${slot.baslik}"
-                  class="w-full h-full object-contain rounded-lg"
-                  onerror="this.closest('div').style.display='none'"
-                />
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${renk}">Sponsor</span>
-                </div>
-                <h3 class="truncate font-display text-base sm:text-lg font-bold text-white leading-tight">${slot.baslik}</h3>
-                <p class="text-xs text-slate-400 leading-snug mt-0.5 break-words">${slot.altBaslik || ""}</p>
-              </div>
-              <span class="inline-flex shrink-0 items-center justify-center rounded-full px-5 py-2 text-xs font-bold text-slate-950 transition-transform hover:scale-105" style="background-color: ${renk}">
-                Giriş Yap →
-              </span>
-            </div>
-          `;
-
-          kapsayici.appendChild(el);
-        } else {
-          const el = document.createElement("div");
-          el.className = "banner-strip flex flex-col gap-3 rounded-xl border border-dashed border-white/15 bg-[#15171e]/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between";
-          el.style.setProperty("--strip-accent", renk);
-
-          el.innerHTML = `
-            <div class="min-w-0">
-              <h3 class="font-display text-sm font-bold text-white sm:text-base">${slot.baslik}</h3>
-              <p class="mt-0.5 text-xs text-slate-400 sm:text-sm">${slot.altBaslik}</p>
-            </div>
-            <a
-              href="${REKLAM_ILETISIM_LINKI}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-transparent hover:text-slate-950"
-              onmouseover="this.style.backgroundColor='${renk}'"
-              onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'"
-            >
-              İletişime Geç →
-            </a>
-          `;
-
-          kapsayici.appendChild(el);
-        }
-      });
-    }
-
-    function siteleriOlustur(filtreMetni = "") {
-      const listeEl = document.getElementById("site-list");
-      const bosEl = document.getElementById("bos-sonuc");
-      const sayiEl = document.getElementById("toplam-sayi");
-      const sifirlaBtn = document.getElementById("arama-sifirla");
-
-      const aranan = filtreMetni.trim().toLocaleLowerCase("tr-TR");
-      listeEl.innerHTML = "";
-
-      if (aranan.length === 0) {
-        sifirlaBtn.classList.add("hidden");
-        bosEl.classList.add("hidden");
-        sayiEl.textContent = "Aramak için sponsor adı yazın";
-        return;
-      }
-
-      sifirlaBtn.classList.remove("hidden");
-
-      const aktifSponsorlar = SPONSORLAR.filter((slot) => slot.aktif && slot.url);
-      const filtrelenmis = aktifSponsorlar.filter((site) =>
-        site.baslik.toLocaleLowerCase("tr-TR").includes(aranan) ||
-        domainKisa(site.url).toLocaleLowerCase("tr-TR").includes(aranan)
-      );
-
-      sayiEl.textContent = `"${filtreMetni.trim()}" için ${filtrelenmis.length} sonuç`;
-
-      if (filtrelenmis.length === 0) {
-        bosEl.classList.remove("hidden");
-        return;
-      }
-
-      bosEl.classList.add("hidden");
-
-      filtrelenmis.forEach((site) => {
-        const renk = site.renk || "#10b981";
-        const row = document.createElement("a");
-        row.href = site.url;
-        row.target = "_blank";
-        row.rel = "noopener noreferrer";
-        row.className = "site-row flex items-center justify-between gap-4 px-2 py-3.5 sm:px-3 sm:py-4";
-        row.style.setProperty("--row-color", renk);
-
-        const logoHtml = site.resim
-          ? `<img src="${site.resim}" alt="${site.baslik}" class="h-10 w-10 shrink-0 rounded-full object-contain bg-[#0d0e12] p-0.5" onerror="this.style.display='none'" />`
-          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold text-slate-950" style="background-color: ${renk}">${basHarfler(site.baslik)}</div>`;
-
-        row.innerHTML = `
-          <div class="flex min-w-0 items-center gap-3.5 sm:gap-4">
-            ${logoHtml}
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="truncate font-display text-sm font-bold text-white sm:text-base">${site.baslik}</span>
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" title="Güncel"></span>
-              </div>
-              <p class="truncate text-xs text-slate-500">${domainKisa(site.url)}</p>
-            </div>
-          </div>
-
-          <span class="row-action inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm">
-            Giriş Yap
-            <span aria-hidden="true">→</span>
-          </span>
-        `;
-
-        listeEl.appendChild(row);
-      });
-    }
-
-    function overlayKapat() {
-      const overlayEl = document.getElementById("giris-overlay");
-      if (!overlayEl || overlayEl.classList.contains("kapaniyor")) return;
-      overlayEl.classList.add("kapaniyor");
-      setTimeout(() => {
-        overlayEl.style.display = "none";
-      }, 260);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("header-telegram-btn").href = REKLAM_ILETISIM_LINKI;
-      document.getElementById("footer-reklam-link").href = REKLAM_ILETISIM_LINKI;
-      document.getElementById("footer-destek-link").href = DESTEK_ILETISIM_LINKI;
-
-      logoFallbackKur();
-      marqueeOlustur();
-      bosSlotlarOlustur("vip-sponsor-list", 3, "VIP Sponsor", "#a855f7");
-      bosSlotlarOlustur("ana-sponsor-list", 2, "Ana Sponsor", "#f5b942");
-      sponsorlariOlustur();
-      siteleriOlustur();
-
-      const aramaInput = document.getElementById("arama-input");
-      const sifirlaBtn = document.getElementById("arama-sifirla");
-      const bosTemizleBtn = document.getElementById("bos-temizle-btn");
-
-      function temizle() {
-        aramaInput.value = "";
-        siteleriOlustur("");
-        aramaInput.focus();
-      }
-
-      aramaInput.addEventListener("input", (e) => {
-        siteleriOlustur(e.target.value);
-      });
-
-      sifirlaBtn.addEventListener("click", temizle);
-      bosTemizleBtn.addEventListener("click", temizle);
-
-      const overlayEl = document.getElementById("giris-overlay");
-      const overlayKapatBtn = document.getElementById("overlay-kapat-btn");
-
-      if (overlayKapatBtn) {
-        overlayKapatBtn.addEventListener("click", overlayKapat);
-      }
-      if (overlayEl) {
-        overlayEl.addEventListener("click", (e) => {
-          if (e.target === overlayEl) overlayKapat();
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+        resim: "/es
